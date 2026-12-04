@@ -1,0 +1,367 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Financial Analysis: On Holding AG | Slides source</title>
+<!-- Source of the 12 slides. Each .slide is 1920 x 1080 and is exported as deck/slide-NN.png. -->
+<style>
+@font-face{font-family:'Inter Tight';font-weight:400;src:url(../fonts/inter-tight-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'Inter Tight';font-weight:500;src:url(../fonts/inter-tight-latin-500-normal.woff2) format('woff2')}
+@font-face{font-family:'Inter Tight';font-weight:600;src:url(../fonts/inter-tight-latin-600-normal.woff2) format('woff2')}
+:root{--ink:#1D2024;--muted:#545B64;--navy:#1F3A60;--navy-2:#8EA3C0;--peer:#7C8591;--peer-2:#C3CAD3;--rule:#D9DEE4;--wash:#EAF2FB}
+*{box-sizing:border-box}
+html,body{margin:0;background:#888}
+body{font-family:'Inter Tight',Arial,sans-serif;color:var(--ink)}
+h1,h2,h3,p{margin:0;font-weight:600}
+p{font-weight:400}
+.slide{width:1920px;height:1080px;background:#fff;position:relative;padding:96px 120px 0;display:flex;flex-direction:column;margin-bottom:20px;overflow:hidden}
+.hd{display:flex;justify-content:space-between;font-size:22px;color:var(--muted);padding-bottom:18px;border-bottom:1px solid var(--rule);margin-bottom:44px}
+.ft{position:absolute;left:120px;right:120px;bottom:52px;display:flex;justify-content:space-between;align-items:flex-end;gap:40px;font-size:20px;line-height:1.45;color:var(--muted);padding-top:16px;border-top:1px solid var(--rule)}
+.ft span:first-child{max-width:1400px}
+h2.t{font-size:54px;line-height:1.12;max-width:1680px}
+.big .hb + .hb{margin-top:34px}
+.big .tr i{height:76px}
+.big .tr b{font-size:34px}
+.big .hb .w{font-size:30px}
+.bigp .pair .tr i{height:46px}
+.bigp .hb + .hb{margin-top:40px}
+.bigp .pair .tr b{font-size:28px}
+.lead{font-size:30px;line-height:1.45;color:var(--muted);margin-top:18px;max-width:1500px}
+.body{font-size:28px;line-height:1.5}
+.body p+p{margin-top:22px}
+.muted{color:var(--muted)}
+.navy{color:var(--navy)}
+.grid{display:grid;gap:72px;margin-top:56px;align-items:start}
+.g-5-7{grid-template-columns:5fr 7fr}
+.g-7-5{grid-template-columns:7fr 5fr}
+.g-6-6{grid-template-columns:1fr 1fr}
+.ex-cap{font-size:24px;font-weight:600;padding-bottom:14px;border-bottom:2px solid var(--ink);margin-bottom:26px}
+.ex-cap .n{color:var(--navy);margin-right:10px}
+.box{background:var(--wash);padding:36px 40px}
+.box h3{font-size:24px;margin-bottom:14px}
+.box p{font-size:27px;line-height:1.48}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+td,th{text-align:right;padding:15px 18px;border-bottom:1px solid var(--rule);font-size:26px;white-space:nowrap}
+thead th{font-weight:600;color:var(--muted);border-bottom:1.5px solid var(--muted);padding-top:0}
+tbody th,thead th:first-child{text-align:left;font-weight:400;padding-left:0}
+td.l,th.l{text-align:left}
+td.on,th.on{color:var(--navy);font-weight:600}
+tr.key td,tr.key th{background:var(--wash)}
+.sm td,.sm th{font-size:22px;padding:10px 14px}
+.sm tbody th{font-weight:600}
+.res{color:var(--muted)}
+.res.b{color:var(--navy);font-weight:600}
+/* bars */
+.hb{display:grid;grid-template-columns:150px 1fr;align-items:center;gap:20px;font-variant-numeric:tabular-nums}
+.hb + .hb{margin-top:22px}
+.hb .w{font-size:26px;color:var(--muted)}
+.hb.on .w{color:var(--navy);font-weight:600}
+.tr{display:flex;align-items:center;gap:16px}
+.tr i{display:block;height:44px;background:var(--peer)}
+.hb.on .tr i{background:var(--navy)}
+.tr b{font-size:28px;font-weight:500}
+.hb.on .tr b{color:var(--navy);font-weight:600}
+.pair .tr i{height:30px}
+.pair .tr i.g{background:var(--peer-2)}
+.hb.on.pair .tr i.g{background:var(--navy-2)}
+.pair .tr b{font-size:24px}
+.pair .st{display:flex;flex-direction:column;gap:8px}
+.legend{display:flex;gap:36px;font-size:22px;color:var(--muted);margin-top:26px}
+.legend span{display:inline-flex;align-items:center;gap:10px}
+.legend i{display:inline-block;width:18px;height:18px;background:var(--peer)}
+.legend i.g{background:var(--peer-2)}
+/* column chart */
+.cols{display:flex;align-items:flex-end;gap:22px;height:400px;border-bottom:1.5px solid var(--muted);font-variant-numeric:tabular-nums}
+.col{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:10px}
+.col b{font-size:26px;font-weight:500}
+.col i{display:block;width:100%;background:var(--navy)}
+.col.p i{background:var(--peer-2)}
+.col.p b{color:var(--muted)}
+.col.gap{flex:.35}
+.clabs{display:flex;gap:22px;margin-top:12px;font-size:22px;color:var(--muted);text-align:center}
+.clabs span{flex:1}
+.clabs span.gap{flex:.35}
+.clabs span.k{color:var(--navy);font-weight:600}
+/* facts list */
+.facts{border-top:2px solid var(--ink)}
+.fact{display:grid;grid-template-columns:190px 1fr;gap:24px;padding:22px 0;border-bottom:1px solid var(--rule);align-items:baseline}
+.fact b{font-size:40px;font-weight:600;color:var(--navy);font-variant-numeric:tabular-nums}
+.fact span{font-size:24px;line-height:1.4}
+/* stacked bar */
+.stack{display:flex;height:120px;margin-top:6px}
+.stack div{display:flex;flex-direction:column;justify-content:center;padding:0 24px;color:#fff}
+.stack b{font-size:40px;font-weight:600}
+.stack span{font-size:21px}
+.stack .c{background:var(--peer-2);color:var(--ink)}
+.stack .s{background:var(--peer)}
+.stack .e{background:var(--navy)}
+/* risks */
+.risks{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:40px}
+.risk{background:var(--wash);padding:30px 36px}
+.risk .pi{font-size:21px;color:var(--muted);margin-bottom:10px}
+.risk h3{font-size:30px;margin-bottom:12px}
+.risk p{font-size:24px;line-height:1.45}
+</style>
+</head>
+<body>
+
+<!-- 1 -->
+<section class="slide" id="s1">
+  <div class="hd" style="font-size:24px;color:var(--ink)"><span><b style="font-weight:600">Guilhem Bernard</b><span class="muted">, IÉSEG School of Management</span></span><span>Data as of 22 September 2026</span></div>
+  <div style="margin-top:190px">
+    <p style="font-size:28px;color:var(--muted)">Independent equity analysis. NYSE: ONON, footwear and sportswear</p>
+    <h1 style="font-size:132px;line-height:1.02;letter-spacing:-.02em;margin-top:18px">On Holding AG</h1>
+    <p style="font-size:46px;color:var(--muted);margin-top:14px">Financial analysis against Deckers and Asics</p>
+  </div>
+  <div class="ft"><span>© 2026 Guilhem Bernard. Independent student analysis, not investment advice. Not affiliated with On Holding AG. No position held in On, Deckers or Asics.</span><span>1 / 12</span></div>
+</section>
+
+<!-- 2 -->
+<section class="slide" id="s2">
+  <div class="hd"><span>The question</span><span>On Holding AG, financial analysis</span></div>
+  <h2 class="t">Can On’s promises still be trusted,<br>and what was the market paying for them?</h2>
+  <p class="lead">On has beaten its own targets almost every year since its 2021 IPO. In 2026, growth slowed and management cut a sales target for the first time.</p>
+  <div class="box" style="margin-top:72px;padding:44px 48px">
+    <h3 style="font-size:26px">Thesis</h3>
+    <p style="font-size:36px;line-height:1.42;font-weight:500">Management guides prudently, but its 2029 plan rests on the one thing it has not proven yet: costs growing slower than sales, seen only in FY2025. I trust the sales and gross margin targets, and half of the cost target.</p>
+  </div>
+  <div class="ft"><span>Data as of 22 September 2026.</span><span>2 / 12</span></div>
+</section>
+
+<!-- 3 -->
+<section class="slide" id="s3">
+  <div class="hd"><span>Summary</span><span>On Holding AG, financial analysis</span></div>
+  <h2 class="t">Faster growth and a better gross margin than its peers,<br>but half of sales goes to SG&amp;A</h2>
+  <div class="grid g-7-5" style="margin-top:52px">
+    <div>
+      <div class="ex-cap"><span class="n">Exhibit 1</span>On against its peers, FY2025</div>
+      <table>
+        <thead><tr><th></th><th class="on">On</th><th>Asics</th><th>Deckers</th></tr></thead>
+        <tbody>
+          <tr><th>Net sales growth, constant currency</th><td class="on">35.6%</td><td>19.4%</td><td>9.0%</td></tr>
+          <tr><th>Gross margin</th><td class="on">62.8%</td><td>56.8%</td><td>57.7%</td></tr>
+          <tr class="key"><th>SG&amp;A, % of net sales</th><td class="on">50.3%</td><td>39.2%</td><td>34.6%</td></tr>
+          <tr><th>EBIT margin</th><td class="on">12.5%</td><td>17.6%</td><td>23.1%</td></tr>
+          <tr><th>EV / EBIT, current year</th><td class="on">14.4x</td><td>14.4x</td><td>7.5x</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="facts" style="margin-top:62px">
+      <div class="fact"><b>11 / 11</b><span>annual targets met or beaten, FY2022–FY2025, 8 of them beaten</span></div>
+      <div class="fact"><b>20.9%</b><span>adjusted EBITDA margin in 2029 in my central case, against a 22%+ target</span></div>
+      <div class="fact"><b>8.3x</b><span>enterprise value over my 2029 EBIT, at the 22 September 2026 price</span></div>
+    </div>
+  </div>
+  <div class="ft"><span>Sources: company filings; model, tabs Ratios, Peers, Promises and Forecast. Deckers: fiscal year to March 2026.</span><span>3 / 12</span></div>
+</section>
+
+<!-- 4 -->
+<section class="slide" id="s4">
+  <div class="hd"><span>Business model</span><span>On Holding AG, financial analysis</span></div>
+  <h2 class="t">Of every CHF 100 of sales, On keeps 62.8 as gross profit,<br>then spends 50.3 on SG&amp;A</h2>
+  <div style="margin-top:56px">
+    <div class="ex-cap"><span class="n">Exhibit 2</span>Where each CHF 100 of sales went, FY2025</div>
+    <div class="stack">
+      <div class="c" style="width:37.2%"><b>37.2</b><span>Cost of sales</span></div>
+      <div class="s" style="width:50.3%"><b>50.3</b><span>SG&amp;A: marketing, stores, teams, logistics</span></div>
+      <div class="e" style="width:12.5%"><b>12.5</b><span>EBIT</span></div>
+    </div>
+    <p style="font-size:24px;color:var(--muted);margin-top:18px">Gross margin of 62.8%, the best of its peers. Production is outsourced: about 90% of footwear is made in Vietnam.</p>
+  </div>
+  <table style="margin-top:44px">
+    <thead><tr><th>Sales mix, FY2025</th><th>Share of sales</th><th>Growth, constant currency</th></tr></thead>
+    <tbody>
+      <tr><th>Wholesale (retail partners)</th><td>58.2%</td><td>32.6%</td></tr>
+      <tr><th>Direct to consumer (stores, online)</th><td>41.8%</td><td>39.9%</td></tr>
+      <tr><th>Asia-Pacific</th><td>17.0%</td><td class="on">106.7%</td></tr>
+      <tr><th>Footwear</th><td>93.0%</td><td>32.9%</td></tr>
+    </tbody>
+  </table>
+  <div class="ft"><span>Source: On Form 20-F FY2025, Items 4.B and 5.A; model, tab Income Statement.</span><span>4 / 12</span></div>
+</section>
+
+<!-- 5 -->
+<section class="slide" id="s5">
+  <div class="hd"><span>Performance: growth</span><span>On Holding AG, financial analysis</span></div>
+  <h2 class="t">On grew almost twice as fast as Asics<br>and four times as fast as Deckers</h2>
+  <div class="grid g-5-7">
+    <div class="body">
+      <p>At constant currency in FY2025, On’s net sales grew 35.6%. Asia-Pacific (+106.7%) and direct sales (+39.9%) led the way.</p>
+      <p>In francs, growth was 30.0%: the strong franc took 5.6 points.</p>
+      <p class="muted">The lead is narrowing: in H1 2026, Asics grew 22.0% at constant currency, against 24.0% for On.</p>
+    </div>
+    <div>
+      <div class="ex-cap"><span class="n">Exhibit 3</span>Net sales growth at constant currency, FY2025 (%)</div>
+      <div class="big" style="padding-top:12px">
+      <div class="hb on"><span class="w">On</span><span class="tr"><i style="width:86%"></i><b>35.6</b></span></div>
+      <div class="hb"><span class="w">Asics</span><span class="tr"><i style="width:46.9%"></i><b>19.4</b></span></div>
+      <div class="hb"><span class="w">Deckers</span><span class="tr"><i style="width:21.7%"></i><b>9.0</b></span></div>
+      </div>
+    </div>
+  </div>
+  <div class="ft"><span>Deckers: fiscal year to March 2026. Sources: On 20-F FY2025, Item 5.A; Deckers 10-K FY2026, p. 37; Asics summary FY2025, p. 6.</span><span>5 / 12</span></div>
+</section>
+
+<!-- 6 -->
+<section class="slide" id="s6">
+  <div class="hd"><span>Performance: margins</span><span>On Holding AG, financial analysis</span></div>
+  <h2 class="t">The best gross margin of the three, the thinnest EBIT margin</h2>
+  <div class="grid g-7-5">
+    <div>
+      <div class="ex-cap"><span class="n">Exhibit 4</span>Gross margin and EBIT margin, FY2025 (% of net sales)</div>
+      <div class="bigp">
+      <div class="hb on pair"><span class="w">On</span><span class="st"><span class="tr"><i class="g" style="width:82%"></i><b>62.8</b></span><span class="tr"><i style="width:16.3%"></i><b>12.5</b></span></span></div>
+      <div class="hb pair"><span class="w">Asics</span><span class="st"><span class="tr"><i class="g" style="width:74.2%"></i><b>56.8</b></span><span class="tr"><i style="width:23%"></i><b>17.6</b></span></span></div>
+      <div class="hb pair"><span class="w">Deckers</span><span class="st"><span class="tr"><i class="g" style="width:75.4%"></i><b>57.7</b></span><span class="tr"><i style="width:30.2%"></i><b>23.1</b></span></span></div>
+      </div>
+      <div class="legend"><span><i class="g"></i>Gross margin (light)</span><span><i></i>EBIT margin (dark)</span></div>
+    </div>
+    <div class="body">
+      <p>The gap is SG&amp;A: <b class="navy" style="font-weight:600">50.3%</b> of net sales at On, against 39.2% at Asics and 34.6% at Deckers.</p>
+      <p>Asics shows that the leverage exists: its SG&amp;A fell from 42.5% to 39.2% of sales in two years, and its EBIT margin rose from 9.5% to 17.6%.</p>
+    </div>
+  </div>
+  <div class="ft"><span>Sources: On 20-F FY2025, p. F-4; Deckers 10-K FY2026, p. F-6; Asics summary FY2025, p. 14.</span><span>6 / 12</span></div>
+</section>
+
+<!-- 7 -->
+<section class="slide" id="s7">
+  <div class="hd"><span>Performance: cash</span><span>On Holding AG, financial analysis</span></div>
+  <h2 class="t">The cash conversion cycle halved to 123 days,<br>and EBIT turns into cash</h2>
+  <div class="grid g-7-5" style="margin-top:48px">
+    <div>
+      <div class="ex-cap"><span class="n">Exhibit 5</span>Cash conversion cycle, days</div>
+      <div class="cols">
+        <div class="col"><b>160</b><i style="height:146px"></i></div>
+        <div class="col"><b>246</b><i style="height:224px"></i></div>
+        <div class="col"><b>188</b><i style="height:171px"></i></div>
+        <div class="col"><b>140</b><i style="height:128px"></i></div>
+        <div class="col"><b style="color:var(--navy);font-weight:600">123</b><i style="height:112px"></i></div>
+        <div class="col gap"></div>
+        <div class="col p"><b>150</b><i style="height:137px"></i></div>
+        <div class="col p"><b>37</b><i style="height:34px"></i></div>
+      </div>
+      <div class="clabs"><span>FY21</span><span>FY22</span><span>FY23</span><span>FY24</span><span class="k">FY25</span><span class="gap"></span><span>Asics</span><span>Deckers</span></div>
+    </div>
+    <div class="facts" style="margin-top:62px">
+      <div class="fact"><b>93.8%</b><span>of EBIT turned into free cash flow, FY2023–FY2025 (Deckers 89.0%, Asics 62.9%)</span></div>
+      <div class="fact"><b>33.1%</b><span>ROCE in FY2025, up from 14.0% in FY2022</span></div>
+      <div class="fact"><b>498.4</b><span>CHF million of net cash after leases, no bank debt</span></div>
+    </div>
+  </div>
+  <div class="ft"><span>Year-end balances; peers FY2025. Source: model, tabs Ratios and Peers.</span><span>7 / 12</span></div>
+</section>
+
+<!-- 8 -->
+<section class="slide" id="s8">
+  <div class="hd"><span>Guidance track record</span><span>On Holding AG, financial analysis</span></div>
+  <h2 class="t">Management met or beat all 11 annual targets<br>from FY2022 to FY2025</h2>
+  <div class="grid g-5-7" style="gap:64px;margin-top:44px">
+    <div class="body" style="font-size:26px">
+      <p>I read each year’s first guidance as the budget, each revision as the reforecast and the result as the actual: 61 statements over five cycles.</p>
+      <p>Management raised its targets 18 times and lowered them twice. Margin beats are mostly reinvested. In August 2026, On cut a sales target for the first time.</p>
+      <p>My verdict on its guidance: <b class="navy" style="font-weight:600">prudent</b>.</p>
+    </div>
+    <div>
+      <table class="sm">
+        <thead><tr><th>Year</th><th class="l">Target</th><th>Guidance</th><th>Actual</th><th class="l">Result</th></tr></thead>
+        <tbody>
+          <tr><th>FY2022</th><td class="l">Net sales, CHF m</td><td>990</td><td>1,222.1</td><td class="l res b">Beaten</td></tr>
+          <tr><th></th><td class="l">Adj. EBITDA margin</td><td>13.1%</td><td>13.5%</td><td class="l res">In line</td></tr>
+          <tr><th>FY2023</th><td class="l">Net sales, CHF m</td><td>1,700</td><td>1,792.1</td><td class="l res b">Beaten</td></tr>
+          <tr><th></th><td class="l">Gross margin</td><td>58.5%</td><td>59.6%</td><td class="l res b">Beaten</td></tr>
+          <tr><th></th><td class="l">Adj. EBITDA margin</td><td>15.0%</td><td>15.5%</td><td class="l res">In line</td></tr>
+          <tr><th>FY2024</th><td class="l">Net sales growth, cc</td><td>30.0%</td><td>33.2%</td><td class="l res b">Beaten</td></tr>
+          <tr><th></th><td class="l">Gross margin</td><td>60.0%</td><td>60.6%</td><td class="l res b">Beaten</td></tr>
+          <tr><th></th><td class="l">Adj. EBITDA margin</td><td>16.25%</td><td>16.7%</td><td class="l res">In line</td></tr>
+          <tr><th>FY2025</th><td class="l">Net sales growth, cc</td><td>27.0%</td><td>35.6%</td><td class="l res b">Beaten</td></tr>
+          <tr><th></th><td class="l">Gross margin</td><td>60.5%</td><td>62.8%</td><td class="l res b">Beaten</td></tr>
+          <tr><th></th><td class="l">Adj. EBITDA margin</td><td>17.25%</td><td>18.8%</td><td class="l res b">Beaten</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+  <div class="ft"><span>Guidance = first guidance of the year. In line = within ±1% of sales or ±0.5 pp of margin. cc = constant currency. Source: On results releases and presentations 2021–2026; model, tab Promises.</span><span>8 / 12</span></div>
+</section>
+
+<!-- 9 -->
+<section class="slide" id="s9">
+  <div class="hd"><span>Risks</span><span>On Holding AG, financial analysis</span></div>
+  <h2 class="t">Four risks, each sized against<br>the auditor’s materiality of CHF 28.0 million</h2>
+  <p class="lead" style="font-size:27px">PwC’s only critical audit matter is leases: CHF 521.5 million, up 50.0% in a year.</p>
+  <div class="risks">
+    <div class="risk"><p class="pi">Probability high, impact high</p><h3>1. SG&amp;A leverage never shows</h3><p>SG&amp;A is 50.3% of sales; each point is worth CHF 30.1 million, above materiality.</p></div>
+    <div class="risk"><p class="pi">Probability medium, impact high</p><h3>2. Wholesale and one large customer</h3><p>Wholesale is 58.2% of sales; one customer reached 11.0%, about 12 times materiality.</p></div>
+    <div class="risk"><p class="pi">Probability medium, impact medium</p><h3>3. Vietnam and US tariffs</h3><p>About 90% of footwear is made in Vietnam; the US is 51.4% of sales and taxes Vietnamese goods at 20%.</p></div>
+    <div class="risk"><p class="pi">Probability low, impact high</p><h3>4. Internal control under growth</h3><p>A material weakness until 2022, fixed in 2023; since then sales went from CHF 1,792.1 to 3,014.0 million.</p></div>
+  </div>
+  <div class="ft"><span>Probabilities and impacts: my assessment. Sources: 20-F FY2022–FY2025; Swiss annual report FY2025.</span><span>9 / 12</span></div>
+</section>
+
+<!-- 10 -->
+<section class="slide" id="s10">
+  <div class="hd"><span>Outlook to 2029</span><span>On Holding AG, financial analysis</span></div>
+  <h2 class="t">My central case: a 20.9% margin in 2029,<br>against management’s 22.0%</h2>
+  <div class="grid g-5-7">
+    <div class="body">
+      <p>Three drivers only: growth at constant currency, gross margin, and SG&amp;A as a share of sales.</p>
+      <p>My central case keeps management’s high-teens growth (17% in my model) and 65.0% gross margin, but grants only half of the SG&amp;A leverage it promises.</p>
+    </div>
+    <div>
+      <div class="ex-cap"><span class="n">Exhibit 6</span>Adjusted EBITDA margin in 2029 (%). FY2025 actual: 18.8</div>
+      <div class="cols" style="height:360px;gap:40px">
+        <div class="col p"><b>22.0</b><i style="height:300px;background:var(--peer)"></i></div>
+        <div class="col"><b style="color:var(--navy);font-weight:600">20.9</b><i style="height:285px"></i></div>
+        <div class="col p"><b>18.5</b><i style="height:252px"></i></div>
+      </div>
+      <div class="clabs" style="gap:40px;line-height:1.35"><span>Management<br>SG&amp;A 49.3%</span><span class="k">Central case (mine)<br>SG&amp;A 50.4%</span><span>Prudent, HOKA path<br>SG&amp;A 51.8%</span></div>
+    </div>
+  </div>
+  <div class="ft"><span>Constant currency from 2027. Source: Investor Day 2026 targets; model, tab Forecast.</span><span>10 / 12</span></div>
+</section>
+
+<!-- 11 -->
+<section class="slide" id="s11">
+  <div class="hd"><span>Valuation at 22 September 2026</span><span>On Holding AG, financial analysis</span></div>
+  <h2 class="t">On trades at the same EV/EBIT as Asics:<br>the price does not ask for much</h2>
+  <div class="grid g-7-5">
+    <div>
+      <div class="ex-cap"><span class="n">Exhibit 7</span>Multiples on each company’s current-year guidance</div>
+      <table>
+        <thead><tr><th></th><th class="on">On</th><th>Asics</th><th>Deckers</th></tr></thead>
+        <tbody>
+          <tr class="key"><th>EV / EBIT</th><td class="on">14.4x</td><td>14.4x</td><td>7.5x</td></tr>
+          <tr><th>P / E</th><td class="on">19.6x</td><td>24.0x</td><td>10.8x</td></tr>
+        </tbody>
+      </table>
+      <div class="body" style="margin-top:36px;font-size:26px">
+        <p>On’s premium over Deckers is justified by growth. Against Asics there is no premium left, and that is fair: Asics grows almost as fast with a higher margin.</p>
+        <p>On’s enterprise value was only <b class="navy" style="font-weight:600">8.3 times</b> my 2029 EBIT.</p>
+      </div>
+    </div>
+    <div class="box">
+      <h3>What would change my mind</h3>
+      <p>Constant currency growth below 15% for two quarters in a row.</p>
+      <p style="margin-top:18px">SG&amp;A excluding share-based compensation still rising as a share of sales in 2027.</p>
+      <p style="margin-top:18px;color:var(--muted)">Either would put On on the HOKA path.</p>
+    </div>
+  </div>
+  <div class="ft"><span>Not investment advice, no price target. Asics price of 18 September 2026; Deckers fiscal year to March 2027. Source: model, tab Forecast.</span><span>11 / 12</span></div>
+</section>
+
+<!-- 12 -->
+<section class="slide" id="s12">
+  <div class="hd"><span>Method</span><span>On Holding AG, financial analysis</span></div>
+  <h2 class="t" style="font-size:46px">Method and use of AI</h2>
+  <p class="lead" style="color:var(--ink)">I built this project to learn how to use AI as a tool in finance, on a real company and its real filings.</p>
+  <div class="grid g-6-6" style="margin-top:48px;gap:64px">
+    <div><h3 style="font-size:24px;margin-bottom:12px">What I did</h3><p style="font-size:25px;line-height:1.5">I set the goals and made the calls: the company, the angle, the method, the credibility verdict, the scenarios and the prognosis. I questioned the AI’s answers and reviewed every text.</p></div>
+    <div><h3 style="font-size:24px;margin-bottom:12px">What Claude did</h3><p style="font-size:25px;line-height:1.5">Claude (Anthropic) proposed the plan, collected the data from the filings, built the model, the note and this deck, and explained what I had not yet covered in class.</p></div>
+  </div>
+  <p style="font-size:22px;color:var(--muted);margin-top:40px;max-width:1500px">Every figure was re-read in its source document by script and every calculation recomputed by a second script. The model runs 210 automated checks.</p>
+  <p style="font-size:24px;margin-top:44px;display:flex;gap:56px"><b style="font-weight:600">Guilhem Bernard</b><span>guilhem.bernard@ieseg.fr</span><span>linkedin.com/in/guilhem-bernard2006</span></p>
+  <div class="ft"><span>© 2026 Guilhem Bernard, CC BY-NC-ND 4.0. Not affiliated with On Holding AG. Full project: guilhem-bernard.github.io/on-holding</span><span>12 / 12</span></div>
+</section>
+
+</body>
+</html>
